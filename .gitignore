@@ -1,0 +1,20 @@
+# Maven build output
+**/target/
+
+# IDE files
+.idea/
+**/.idea/
+*.iml
+.vscode/
+
+# Environment / secrets
+*.env
+.env*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node modules and frontend build (frontend)
+**/node_modules/
+**/dist/

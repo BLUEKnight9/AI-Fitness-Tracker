@@ -1,0 +1,21 @@
+.activity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.activity-badge--sm  { font-size: 11px; padding: 3px 8px; }
+.activity-badge--md  { font-size: 12px; padding: 4px 10px; }
+.activity-badge--lg  { font-size: 14px; padding: 6px 14px; }
+
+.activity-badge--orange { background: rgba(249,115,22,0.12); color: #fb923c; }
+.activity-badge--green  { background: rgba(34,197,94,0.12);  color: #4ade80; }
+.activity-badge--blue   { background: rgba(59,130,246,0.12); color: #60a5fa; }
+.activity-badge--cyan   { background: rgba(6,182,212,0.12);  color: #22d3ee; }
+.activity-badge--purple { background: rgba(168,85,247,0.12); color: #c084fc; }
+.activity-badge--red    { background: rgba(239,68,68,0.12);  color: #f87171; }
+.activity-badge--yellow { background: rgba(234,179,8,0.12);  color: #facc15; }
+.activity-badge--primary{ background: var(--primary-glow);   color: var(--primary-light); }

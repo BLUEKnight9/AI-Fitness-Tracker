@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: ai-service
+  config:
+    import: configserver:http://localhost:8888
+  cloud:
+    config:
+      fail-fast: false
+      retry:
+        max-attempts: 3
+        initial-interval: 2000
+
+# Fallback values used if config server is unreachable.
+# These are overridden by config server when it is running.
+groq:
+  api:
+    url: "https://api.groq.com/openai/v1/chat/completions"
+    key: "${GROQ_API_KEY:REPLACE_WITH_YOUR_GROQ_API_KEY}"
+    model: "llama-3.1-8b-instant"
+
+ai:
+  recommendations:
+    daily-limit: 3

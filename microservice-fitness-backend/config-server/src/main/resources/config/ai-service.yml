@@ -1,0 +1,39 @@
+spring:
+  data:
+    mongodb:
+      uri: "mongodb://localhost:27017/fitnessRecommendations"
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        # Do NOT requeue on failure — stops the infinite retry loop
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          initial-interval: 5000   # 5s before first retry
+          max-attempts: 3          # 3 attempts total then discard
+          multiplier: 2.0          # 5s → 10s → 20s backoff
+
+rabbitmq:
+  exchange:
+    name: fitness.exchange
+  queue:
+    name: activity.queue
+  routing:
+    key: activity.tracking
+
+server:
+  port: 8083
+
+groq:
+  api:
+    url: "https://api.groq.com/openai/v1/chat/completions"
+    key: "${GROQ_API_KEY:REPLACE_WITH_YOUR_GROQ_API_KEY}"
+    model: "llama-3.1-8b-instant"
+
+ai:
+  recommendations:
+    daily-limit: 3
